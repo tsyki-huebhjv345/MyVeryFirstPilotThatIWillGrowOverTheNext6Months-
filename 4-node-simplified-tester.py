@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 from qiskit.quantum_info import Statevector, Operator
 
-nody = ["Main_Hub", "North_Cell", "South_Cell", "Backup_Cell"]
+nody = ["Main_Hub", "North_Cell", "South_Cell", "Backup_Cell"]#lista
 
 wiersz_0 = [0, 1, 1, 0]#lista
 wiersz_1 = [1, 0, 1, 1]
@@ -10,7 +10,7 @@ wiersz_3 = [0, 1, 1, 0]
 
 przewody = [wiersz_0, wiersz_1, wiersz_2, wiersz_3]#lista z list
 
-dlugosc_przewodow = {#slownik - (klucz): wracana wartosc
+dlugosc_przewodow = {#slownik -- (klucz): zwracana wartosc
     (0, 1): 12.0,
     (0, 2): 8.0,
     (1, 2): 5.0,
@@ -22,7 +22,7 @@ print("Nody:", nody)
 print("Polaczone pary:", list(dlugosc_przewodow.keys()))
 
 class Kable #szablon dla kazdego przewodu
-    def __init__(self, start_node, end_node, length_km, limit_temp=80.0): #innit - inicjalizacja, self - samo stworzenie
+    def __init__(self, start_node, end_node, length_km, limit_temp=80.0): #innit - inicjalizacja automatyczna, self - samo-stworzenie
         self.start_node = start_node          #nazwa wezla poczatkowego
         self.end_node = end_node              #nazwa wezla koncowego
         self.length_km = length_km            #dlugosc przewodu
@@ -31,14 +31,15 @@ class Kable #szablon dla kazdego przewodu
         self.limit_temp = limit_temp          #limit termiczny
         self.is_on = True                     #czy przewod wlaczony (True / False)
 
-    def update_temp(self, current_amps, ambient_temp=-5.0):
+    def update_temp(self, current_amps, ambient_temp=-5.0): #metoda update_temp w clasie kable, cos co kabel jest w stanie "wykonywac"
+        #w tym przypadku kabel "wykonuje" zmiane temperatur
         if not self.is_on:
-            # Jeśli kabel jest wyłączony, powoli stygnie do temperatury otoczenia
-            self.temperature += 0.3 * (ambient_temp - self.temperature)
-            return
+            #jesli kabel wylaczony, powoli stygnie do temperatury otoczenia
+            self.temperature += 0.3 * (ambient_temp - self.temperature) #Prawo stygnięcia Newtona (k * (T_ambient-T_self))
+            return #nic nie zwraca, tylko updates temperature samego kabla.
 
-        # Ciepło Joule'a (I^2 * R) minus lekkie chłodzenie przez zimne powietrze
-        heating = 0.002 * (current_amps ** 2) * self.resistance
+        #ciepło Joule'a (I^2 * R) minus lekkie chlodzenie przez zimne powietrze
+        heating = 0.002 * (current_amps ** 2) * self.opor
         cooling = 0.15 * (self.temperature - ambient_temp)
         self.temperature += heating - cooling
 
