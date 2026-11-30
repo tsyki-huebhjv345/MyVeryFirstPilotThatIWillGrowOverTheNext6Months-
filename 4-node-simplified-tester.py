@@ -37,11 +37,11 @@ class Kable #szablon dla kazdego przewodu
             #jesli kabel wylaczony, powoli stygnie do temperatury otoczenia
             self.temperature += 0.3 * (ambient_temp - self.temperature) #Prawo stygnięcia Newtona (k * (T_ambient-T_self))
             return #nic nie zwraca, tylko updates temperature samego kabla.
-
+        #jezeli kabel wlaczony
         #ciepło Joule'a (I^2 * R) minus lekkie chlodzenie przez zimne powietrze
-        heating = 0.002 * (current_amps ** 2) * self.opor
-        cooling = 0.15 * (self.temperature - ambient_temp)
-        self.temperature += heating - cooling
+        podgrzewanie = 0.002 * (current_amps ** 2) * self.opor
+        ochladzanie = 0.15 * (self.temperature - ambient_temp)
+        self.temperature += podgrzewanie - ochladzanie
 
     def is_overheated(self):
         return self.temperature > self.limit_temp
