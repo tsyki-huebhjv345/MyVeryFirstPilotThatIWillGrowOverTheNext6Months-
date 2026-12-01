@@ -48,7 +48,7 @@ class Kable: #szablon dla kazdego przewodu
         ochladzanie = 0.15 * (self.temperature - ambient_temp)
         self.temperature += podgrzewanie - ochladzanie #okreslenie nowej temperatury!
 
-    def is_overheated(self):
+    def is_overheated(self):#bool, typing
         return self.temperature > self.limit_temp #zwraca true czy false
 
 kable = []#pusta lista
@@ -63,7 +63,7 @@ print("Utworzono kabli:", len(kable))
 for k in kable:
     print(f"Kabel {k.start_node} <-> {k.end_node} | Dlugosc: {k.length_km} km | Temp poczatkowa: {k.temperature}°C")
 
-
+#warstwa danych, wyswietlania
 
 historia_temp = {f"{k.start_node}-{k.end_node}": [] for k in kable} #notatka dla prawego wykresu, dajemy kabla i stwarzamy pusta liste do kazdego z pieciu.
 for t in range(6): #6 czasowych predzialow
