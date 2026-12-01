@@ -73,29 +73,31 @@ for t in range(6): #6 czasowych predzialow
             k.is_on = False #jesli przekraczamy limit, to temperatura zaczyna padac i nie rosnie
         historia_temp[f"{k.start_node}-{k.end_node}"].append(k.temperature) #zapis wyniku
 
-
-
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5)) #dzielimy okno na 2 grafy
 
 #lewy wykres - graf 4 węzlow
 G = nx.DiGraph()#tworzymy directed graph
 for k in kable:
-    G.add_edge(k.start_node, k.end_node, label=f"{k.temperature:.0f}°C\n({'ON' if k.is_on else 'OFF'})")#.0f - bez liczb dziesetnych
-pos = nx.spring_layout(G, seed=42)
+    G.add_edge(k.start_node, k.end_node, label=f"{k.temperature:.0f}C\n({'ON' if k.is_on else 'OFF'})")#.0f - bez liczb dziesetnych; zapisujemy labels!
+pos = nx.spring_layout(G, seed=42) #losujemy pozycji nodow na grafie G, seed - zapamietanie pozycji na zawsze
 kolory_kabli = ["green" if k.is_on else "red" for k in kable]
+
+#pos - wspolrzedne nodow, ax=ax1 = rysujemy tylko w lewej czesci, with_labels=True - nazwa kazdego noda widoczna, ze strzalkami
 nx.draw(G, pos, ax=ax1, with_labels=True, node_color="lightblue", node_size=1800, edge_color=kolory_kabli, width=3, arrows=True)
+#potrzebne te same wspolrzedne nodow, edge_labels=nx.get_edge_attributes(G, "label") - z wczsniej stworzonej listy label bierzemy liczby ije wypisujemy
 nx.draw_networkx_edge_labels(G, pos, edge_labels=nx.get_edge_attributes(G, "label"), ax=ax1)
-ax1.set_title("Sieć 4 węzłów (przepływ i stan kabli)")
+ax1.set_title("Siec 4 wezlow (przeplyw i stan kabli)")
 
 #prawy wykres - temperatura w czasie
-for nazwa, temps in historia_temp.items():
+for nazwa, temps in historia_temp.items(): #z dictionary historia_temp bierzemy nazwy i zapisane pod nich temperatury, range(6) - mierzymy temperature 6 razy OX;
+    # temps - OY, marker = o - kropka nad kazdym mierzeniem
     ax2.plot(range(6), temps, marker="o", label=nazwa)
-ax2.axhline(80.0, color="red", linestyle="--", label="Limit 80°C")
+ax2.axhline(80.0, color="red", linestyle="--", label="Limit 80°C")#robimy limit 80
 ax2.set_title("Temperatura kabli w czasie")
 ax2.set_xlabel("Krok czasu (t)")
-ax2.set_ylabel("Temperatura (°C)")
-ax2.legend()
+ax2.set_ylabel("Temperatura (C)")
+ax2.legend() #wszystkie labels z fora i limit wypisujemy nie przy kazdej kropce, a w legendzie karty
 
-plt.tight_layout()
+plt.tight_layout()#zeby elementy nie nakladaly sie jeden na drugiego i nie przekraczaly granic okna
 plt.show()
 
